@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pratik Kale · Software Engineer Portfolio</title>
+  <meta name="description" content="Portfolio of Pratik Kale — Software Engineer. Projects, skills, experience, and contact." />
+  <style>
+    :root{
+      --bg: #0b0f19;
+      --card: #121829;
+      --muted: #8b9ab5;
+      --text: #e6edf7;
+      --accent: #7c9cff;
+      --accent-2: #4dd4a8;
+      --ring: rgba(124,156,255,.35);
+      --border: #1e2746;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(124,156,255,.12), transparent), var(--bg);
+      color: var(--text);
+      line-height:1.55;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1120px; margin:0 auto; padding: 0 20px}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(8px);
+      background: rgba(11,15,25,.6); border-bottom:1px solid var(--border);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    .brand .dot{width:10px;height:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2)); border-radius:999px; box-shadow:0 0 16px var(--accent)}
+    .nav a{margin-left:18px; font-weight:600; color:#c7d2fe}
+    .btn{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border); background: linear-gradient(180deg,#151b2f,#0f1426); color:var(--text); padding:10px 14px; border-radius:12px; box-shadow: var(--shadow)}
+    .btn:hover{border-color:#2b3763}
+
+    /* Hero */
+    .hero{padding:72px 0 36px}
+    .hero-grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:32px; align-items:center}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; color:var(--muted); font-size:14px}
+    h1{font-size: clamp(28px, 4vw, 44px); line-height:1.15; margin:12px 0}
+    .hero p{color:var(--muted); margin: 0 0 18px}
+    .hero-cards{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px}
+    .card{background:linear-gradient(180deg, #141a31, #10172a); border:1px solid var(--border); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow)}
+    .card h3{margin:6px 0 6px; font-size: 18px}
+    .kv{display:flex; align-items:center; justify-content:space-between; margin-top:8px; color:var(--muted); font-size: 14px}
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+    .tag{padding:6px 10px; border:1px solid var(--border); border-radius:999px; font-size:12px; color:#cbd5e1}
+
+    /* Sections */
+    section{padding:42px 0}
+    .section-title{display:flex; align-items:center; gap:10px; margin-bottom:16px}
+    .section-title h2{margin:0; font-size:24px}
+    .section-title .rule{flex:1; height:1px; background:linear-gradient(90deg,var(--border),transparent)}
+
+    /* Skills Grid */
+    .skills{display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:14px}
+    .pill{padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:#0f162b; color:#cbd5e1; text-align:center; font-weight:600}
+
+    /* Projects */
+    .controls{display:flex; gap:10px; flex-wrap:wrap; margin:6px 0 16px}
+    .controls input{flex:1; min-width:220px; background:#0f162b; border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text)}
+    .controls .select{appearance:none; background:#0f162b; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:10px 12px}
+    .grid{display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:16px}
+    .project{display:flex; flex-direction:column; gap:10px}
+    .project .cover{height:140px; background: radial-gradient(240px 120px at 20% -20%, rgba(124,156,255,.2), transparent), #0d1426; border:1px solid var(--border); border-radius:14px}
+    .project h3{margin:0}
+    .project p{margin:0; color:var(--muted)}
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+
+    /* Timeline */
+    .timeline{display:grid; gap:14px}
+    .item{display:grid; grid-template-columns: 1fr 2fr; gap:16px; border:1px solid var(--border); border-radius:14px; padding:16px; background:#10172a}
+    .item h3{margin:.2rem 0}
+    .item small{color:var(--muted)}
+    .item ul{margin:.2rem 0 0 1.1rem}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border); color:#a8b3cf; padding:28px 0 60px}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero-grid{grid-template-columns:1fr}
+      .skills{grid-template-columns: repeat(2, minmax(0,1fr))}
+      .grid{grid-template-columns: repeat(2, minmax(0,1fr))}
+      .item{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> Pratik Kale</div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <!-- <a href="#experience">Experience</a> -->
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div>
+          <span class="chip">👋 Hello! I'm</span>
+          <h1>Pratik Kale · Software Engineer</h1>
+          <p>I build fast, reliable web apps and love clean code, data structures & algorithms. Looking for opportunities to create business impact through engineering.</p>
+          <div class="row">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn" href="./Pratik-Gajanan-Kale-FlowCV-Resume-20250818 (2).pdf" download>Download Resume</a>
+            <a class="btn" href="https://github.com/your-github" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+       
+<br>
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-title"><h2>Skills</h2><div class="rule"></div></div>
+      <div class="skills">
+        <div class="pill">JavaScript (ES6+)</div>
+        <div class="pill">HTML5</div>
+        <div class="pill">CSS3</div>
+        <div class="pill">React (basics)</div>
+        <div class="pill">Node.js (basics)</div>
+        <div class="pill">Java</div>
+        <div class="pill">C</div>
+        <div class="pill">MySQL</div>
+        <div class="pill">Git & GitHub</div>
+        <div class="pill">Data Structures</div>
+        <div class="pill">Algorithms</div>
+        <div class="pill">Problem Solving</div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-title"><h2>Projects</h2><div class="rule"></div></div>
+      <div class="controls">
+        <input id="search" placeholder="Search projects... (e.g., binary, food, react)" />
+        <select id="filter" class="select">
+          <option value="all">All Technologies</option>
+          <option value="javascript">JavaScript</option>
+          <option value="java">Java</option>
+          <option value="c">C</option>
+          <option value="html">HTML/CSS</option>
+          <option value="mysql">MySQL</option>
+        </select>
+      </div>
+      <div class="grid" id="projectGrid"></div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-title"><h2>Experience</h2><div class="rule"></div></div>
+      <div class="timeline">
+        <div class="item">
+          <div>
+            <h3>Cravita Technologies </h3>
+            <small>July 2025 –  dec 2025 </small>
+          </div>
+          <div>
+            <ul>
+              <li>Built features for a React/Node.js app, improving page load by ~30% with code-splitting and memoization.</li>
+              <li>Wrote REST endpoints and optimized SQL queries.</li>
+              <li>Collaborated via GitHub, PR reviews, and Jira.</li>
+            </ul>
+          </div>
+        </div>
+        <!-- <div class="item">
+          <div>
+            <h3>Freelance Web Projects</h3>
+            <small>2024 – Present</small>
+          </div>
+          <div>
+            <ul>
+              <li>Delivered static/dynamic sites for small businesses.</li>
+              <li>Integrated contact forms and basic SEO.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <div class="section-title"><h2>Education & Certifications</h2><div class="rule"></div></div>
+      <div class="timeline">
+        <div class="item">
+          <div>
+            <h3>B.E. / B.Tech (Engineering)</h3>
+            <small>Graduation Year: 202X</small>
+          </div>
+          <div>
+            <ul>
+              <li>Relevant Coursework: DSA, DBMS, OOPS, OS.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="item">
+          <div>
+            <h3>Certifications</h3>
+            <small>2024 – 2025</small>
+          </div>
+          <div>
+            <ul>
+              <li>Java Full Stack (add details)</li>
+              <li>AWS Cloud Practitioner (if applicable)</li>
+              <li>DSA Specialization (Coursera/Udemy)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title"><h2>Contact</h2><div class="rule"></div></div>
+      <div class="item" style="grid-template-columns:1fr;">
+        <div class="row">
+          <a class="btn" href="pratikkale2082003@gmail.com">Email</a>
+          <a class="btn" href="https://github.com/dashboard" target="_blank">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/pratik-kale-23303b31a" target="_blank">LinkedIn</a>
+          <a class="btn" href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Pratik Kale. Built with HTML/CSS/JS.
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Project data — replace links, add your own
+    const projects = [
+      {
+        title: 'Online Food Delivery Website',
+        desc: 'Responsive web app for browsing menus and placing orders with cart and search.',
+        tech: ['html','css','javascript'],
+        links: { code: 'https://github.com/your-github/food-delivery', live: '#' }
+      },
+      {
+        title: 'Search Algorithms Visualizer',
+        desc: 'Interactive visualization comparing Linear vs Binary Search steps and time.',
+        tech: ['javascript','html'],
+        links: { code: 'https://github.com/your-github/search-visualizer', live: '#' }
+      },
+      {
+        title: 'Binary Search CLI (Java)',
+        desc: 'Command-line tool to perform binary search on integer arrays with tests.',
+        tech: ['java'],
+        links: { code: 'https://github.com/your-github/binary-search-cli', live: '#' }
+      },
+      {
+        title: 'Right Angle Triangle (C)',
+        desc: 'C program to print right-angled triangle patterns and practice loops.',
+        tech: ['c'],
+        links: { code: 'https://github.com/your-github/triangle-c', live: '#' }
+      },
+      {
+        title: 'JS Utilities Pack',
+        desc: 'Handy utility functions including factorial, palindrome, and digit-sum.',
+        tech: ['javascript'],
+        links: { code: 'https://github.com/your-github/js-utilities', live: '#' }
+      },
+      {
+        title: 'MySQL Student Manager',
+        desc: 'Simple CRUD for students with Node.js + MySQL (basics).',
+        tech: ['mysql','javascript'],
+        links: { code: 'https://github.com/your-github/mysql-student-manager', live: '#' }
+      }
+    ];
+
+    const grid = document.getElementById('projectGrid');
+    const search = document.getElementById('search');
+    const filter = document.getElementById('filter');
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const f = filter.value;
+      grid.innerHTML = '';
+      const filtered = projects.filter(p => {
+        const inText = (p.title + ' ' + p.desc + ' ' + p.tech.join(' ')).toLowerCase().includes(q);
+        const inTech = f === 'all' ? true : p.tech.includes(f);
+        return inText && inTech;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="grid-column: 1/-1">No projects found. Try clearing filters.</div>`;
+        return;
+      }
+
+      for (const p of filtered) {
+        const el = document.createElement('article');
+        el.className = 'project';
+        el.innerHTML = `
+          <div class="cover"></div>
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="tags">${p.tech.map(t => `<span class="tag">${t.toUpperCase()}</span>`).join('')}</div>
+          <div class="row">
+            <a class="btn" href="${p.links.code}" target="_blank" rel="noreferrer">Code</a>
+            ${p.links.live ? `<a class="btn" href="${p.links.live}" target="_blank" rel="noreferrer">Live</a>` : ''}
+          </div>
+        `;
+        grid.appendChild(el);
+      }
+    }
+
+    search.addEventListener('input', render);
+    filter.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
